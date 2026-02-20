@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker - Manage Your Finances</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <h1>💰 Expense Tracker</h1>
+            <p>Track your income and expenses efficiently</p>
+            <button id="themeToggle" class="theme-toggle" title="Toggle Dark Mode">🌙</button>
+        </header>
+
+        <div class="summary-cards">
+            <div class="card income-card">
+                <div class="card-icon">📈</div>
+                <div class="card-content">
+                    <p class="card-label">Total Income</p>
+                    <h2 id="totalIncome" class="card-value">₹0.00</h2>
+                </div>
+            </div>
+            <div class="card expense-card">
+                <div class="card-icon">📉</div>
+                <div class="card-content">
+                    <p class="card-label">Total Expenses</p>
+                    <h2 id="totalExpense" class="card-value">₹0.00</h2>
+                </div>
+            </div>
+            <div class="card balance-card">
+                <div class="card-icon">💵</div>
+                <div class="card-content">
+                    <p class="card-label">Balance</p>
+                    <h2 id="balance" class="card-value">₹0.00</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="form-section">
+                <h3>Add New Transaction</h3>
+                <form id="transactionForm">
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <input type="text" id="description" placeholder="e.g., Salary, Groceries, Rent" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="amount">Amount (₹)</label>
+                        <input type="number" id="amount" placeholder="0.00" step="0.01" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Type</label>
+                        <div class="radio-group">
+                            <label class="radio-label">
+                                <input type="radio" name="type" value="income" checked>
+                                <span class="radio-custom income">Income</span>
+                            </label>
+                            <label class="radio-label">
+                                <input type="radio" name="type" value="expense">
+                                <span class="radio-custom expense">Expense</span>
+                            </label>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn-submit">Add Transaction</button>
+                </form>
+            </div>
+
+            <div class="transactions-section">
+                <div class="transactions-header">
+                    <h3>Transaction History</h3>
+                    <div class="filter-buttons">
+                        <button class="filter-btn active" data-filter="all">All</button>
+                        <button class="filter-btn" data-filter="income">Income</button>
+                        <button class="filter-btn" data-filter="expense">Expense</button>
+                    </div>
+                </div>
+                <div class="action-buttons">
+                    <button id="clearAll" class="btn-action">🗑️ Clear All</button>
+                    <button id="exportData" class="btn-action">📥 Export</button>
+                    <button id="importData" class="btn-action">📤 Import</button>
+                    <input type="file" id="fileInput" accept=".json" style="display: none;">
+                </div>
+                <div id="transactionsList" class="transactions-list">
+                    <div class="empty-state">
+                        <p>No transactions yet. Add your first transaction above!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
